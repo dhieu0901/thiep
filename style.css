@@ -1,0 +1,114 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Đổi sang nền cute hơn */
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  font-family: "Poppins", sans-serif;
+}
+
+/* 1. Container 3D */
+.card-container {
+  width: 320px;
+  height: 450px;
+  /* Tạo chiều sâu 3D */
+  perspective: 1000px;
+}
+
+/* 2. Tấm thiệp (sẽ lật) */
+.greeting-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Cho phép các mặt nằm trong không gian 3D */
+  transform-style: preserve-3d;
+  /* Hiệu ứng lật */
+  transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* 3. Trạng thái "đã mở" (JS sẽ thêm class này) */
+.greeting-card.open {
+  /* Lật 180 độ */
+  transform: rotateY(-180deg);
+}
+
+/* 4. Định dạng chung cho 2 mặt thiệp */
+.card-front,
+.card-inside {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  /* Ẩn mặt sau khi lật */
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 5. Style cho mặt TRƯỚC (Bìa) */
+.card-front {
+  background-color: #fce4ec; /* Màu hồng pastel */
+  z-index: 2; /* Nằm đè lên trên */
+  flex-direction: column;
+}
+
+/* Dải ruy băng */
+.ribbon {
+  position: absolute;
+  width: 60px;
+  height: 100%;
+  background-color: #f48fb1; /* Màu hồng đậm hơn */
+  left: calc(50% - 30px); /* Căn giữa */
+}
+
+/* Cái nơ */
+.bow {
+  font-size: 60px;
+  z-index: 10; /* Nằm trên ruy băng */
+  /* Tạo 1 chút bóng cho nơ */
+  text-shadow: 0 2px 3px rgba(0,0,0,0.15);
+}
+
+.click-prompt {
+  z-index: 10;
+  margin-top: 30px;
+}
+.click-prompt p:first-child {
+  font-size: 0.9em;
+  color: #555;
+  font-style: italic;
+}
+.click-prompt p:last-child {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #333;
+  margin-top: 10px;
+}
+
+
+/* 6. Style cho mặt TRONG (Lời chúc) */
+.card-inside {
+  background-color: #ffffff;
+  /* Quay mặt sau lại, chờ được lật */
+  transform: rotateY(180deg);
+  z-index: 1;
+  padding: 30px;
+}
+
+.message-content {
+  font-size: 1em;
+  color: #333;
+  line-height: 1.7;
+  /* Căn lề trái cho dễ đọc lời chúc */
+  text-align: left; 
+}
